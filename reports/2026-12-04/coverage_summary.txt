@@ -1,0 +1,626 @@
+test	seed	result
+reset_test	1	PASS
+multiple_write_read_test	1	PASS
+fifo_full_test	1	PASS
+fifo_boundary_test	1	PASS
+concurrent_random_test	1	PASS
+concurrent_random_test	17	PASS
+concurrent_random_test	101	PASS
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_top/dut/genblk2/w_bin2gray
+=== Design Unit: work.flex_bin2gray
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut/genblk2/w_bin2gray --
+
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_bin2gray.sv
+-----------Focused Expression View (Bimodal)------------
+Line       24 Item    1  (cinput[i+1] ^ cinput[i])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/genblk2/w_bin2gray --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_bin2gray.sv
+    18              1                       1249     
+    20              1                       1249     
+    23              1                       1249     
+    23              2                       4996     
+    24              1                       4996     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         74        11        63    14.86%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/genblk2/w_bin2gray --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                            i[0-1]           0           0        0.00 
+                                              i[2]           0           7       50.00 
+                                           i[3-31]           0           0        0.00 
+
+Total Node Count     =         37 
+Toggled Node Count   =          5 
+Untoggled Node Count =         32 
+
+Toggle Coverage      =      14.86% (11 of 74 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut/genblk2/r_bin2gray
+=== Design Unit: work.flex_bin2gray
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut/genblk2/r_bin2gray --
+
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_bin2gray.sv
+-----------Focused Expression View (Bimodal)------------
+Line       24 Item    1  (cinput[i+1] ^ cinput[i])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/genblk2/r_bin2gray --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_bin2gray.sv
+    18              1                       1141     
+    20              1                       1141     
+    23              1                       1141     
+    23              2                       4564     
+    24              1                       4564     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         74        11        63    14.86%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/genblk2/r_bin2gray --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                            i[0-1]           0           0        0.00 
+                                              i[2]           0           7       50.00 
+                                           i[3-31]           0           0        0.00 
+
+Total Node Count     =         37 
+Toggled Node Count   =          5 
+Untoggled Node Count =         32 
+
+Toggle Coverage      =      14.86% (11 of 74 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut/genblk2/FIFO
+=== Design Unit: work.flex_fifo_mem
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut/genblk2/FIFO
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_cdc_fifo_mem.sv
+------------------------------------IF Branch------------------------------------
+    23                                       841     Count coming in to IF
+    23              1                        413     
+                                             428     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       3         3         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut/genblk2/FIFO --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_cdc_fifo_mem.sv
+    22              1                        841     
+    23              1                        413     
+    26              1                        809     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          8         8         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut/genblk2/FIFO --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =          4 
+Toggled Node Count   =          4 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (8 of 8 bins)
+
+=================================================================================
+=== Instance: /tb_top/dut
+=== Design Unit: work.socetlib_cdc_fifo
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_top/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_cdc_fifo.sv
+------------------------------------IF Branch------------------------------------
+    107                                      853     Count coming in to IF
+    107             1                         21     
+    111             1                        832     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    124                                      816     Count coming in to IF
+    124             1                         14     
+    128             1                        802     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    137                                      649     Count coming in to IF
+    137             1                         14     
+    140             1                        635     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    147                                      847     Count coming in to IF
+    147             1                         14     
+    150             1                        833     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      4         4         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_top/dut --
+
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_cdc_fifo.sv
+----------------Focused Expression View-----------------
+Line       157 Item    1  (rptr_gray_next == wptr_gray_sync2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       158 Item    1  (wptr_gray_next == {~rptr_gray_sync2[4:3],rptr_gray_sync2[2:0]})
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       161 Item    1  (~wfull & winc)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      29        29         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_top/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /home/asicfab/a/xu2005/cdc-fifo-uvm/src/socetlib_cdc_fifo.sv
+    102             1                       1263     
+    106             1                        853     
+    108             1                         21     
+    109             1                         21     
+    110             1                         21     
+    112             1                        832     
+    113             1                        832     
+    114             1                        832     
+    119             1                       1247     
+    123             1                        816     
+    125             1                         14     
+    126             1                         14     
+    127             1                         14     
+    129             1                        802     
+    130             1                        802     
+    131             1                        802     
+    136             1                        649     
+    138             1                         14     
+    139             1                         14     
+    141             1                        635     
+    142             1                        635     
+    146             1                        847     
+    148             1                         14     
+    149             1                         14     
+    151             1                        833     
+    152             1                        833     
+    157             1                       1561     
+    158             1                       1653     
+    161             1                        852     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        158       156         2    98.73%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_top/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                             rnrst           0           7       50.00 
+                                             wnrst           0           7       50.00 
+
+Total Node Count     =         79 
+Toggled Node Count   =         77 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =      98.73% (156 of 158 bins)
+
+
+Total Coverage By Instance (filtered view): 89.80%
+
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /cdc_fifo_pkg
+=== Design Unit: work.cdc_fifo_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      2        na        na   100.00%
+        Coverpoints/Crosses         11        na        na        na
+            Covergroup Bins         38        38         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /cdc_fifo_pkg/cdc_fifo_coverage/write_cg        100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint write_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint data_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint full_transition_cp                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint write_wrap_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross write_full_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/cdc_fifo_pkg::cdc_fifo_coverage::write_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint write_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin idle                                         1274          1          -    Covered              
+        bin active                                        414          1          -    Covered              
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_full                                     1678          1          -    Covered              
+        bin full                                           10          1          -    Covered              
+    Coverpoint data_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                      28          1          -    Covered              
+        bin values[1]                                      24          1          -    Covered              
+        bin values[2]                                      16          1          -    Covered              
+        bin values[3]                                      29          1          -    Covered              
+        bin values[4]                                      26          1          -    Covered              
+        bin values[5]                                      38          1          -    Covered              
+        bin values[6]                                      26          1          -    Covered              
+        bin values[7]                                      23          1          -    Covered              
+        bin values[8]                                      30          1          -    Covered              
+        bin values[9]                                      27          1          -    Covered              
+        bin values[10]                                     19          1          -    Covered              
+        bin values[11]                                     23          1          -    Covered              
+        bin values[12]                                     25          1          -    Covered              
+        bin values[13]                                     17          1          -    Covered              
+        bin values[14]                                     30          1          -    Covered              
+        bin values[15]                                     32          1          -    Covered              
+    Coverpoint full_transition_cp                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin asserted                                        2          1          -    Covered              
+        bin released                                        1          1          -    Covered              
+    Coverpoint write_wrap_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin wrapped                                        24          1          -    Covered              
+    Cross write_full_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <active,full>                               1          1          -    Covered              
+            bin <idle,full>                                 9          1          -    Covered              
+            bin <active,not_full>                         413          1          -    Covered              
+            bin <idle,not_full>                          1265          1          -    Covered              
+ TYPE /cdc_fifo_pkg/cdc_fifo_coverage/read_cg         100.00%        100          -    Covered              
+    covered/total bins:                                    11         11          -                      
+    missing/total bins:                                     0         11          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint read_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint empty_transition_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint read_wrap_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross read_empty_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/cdc_fifo_pkg::cdc_fifo_coverage::read_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    11         11          -                      
+    missing/total bins:                                     0         11          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint read_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin idle                                         2972          1          -    Covered              
+        bin active                                        398          1          -    Covered              
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_empty                                    3080          1          -    Covered              
+        bin empty                                         290          1          -    Covered              
+    Coverpoint empty_transition_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin asserted                                       32          1          -    Covered              
+        bin released                                       33          1          -    Covered              
+    Coverpoint read_wrap_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin wrapped                                        23          1          -    Covered              
+    Cross read_empty_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <active,empty>                              1          1          -    Covered              
+            bin <idle,empty>                              289          1          -    Covered              
+            bin <active,not_empty>                        397          1          -    Covered              
+            bin <idle,not_empty>                         2683          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /cdc_fifo_pkg/cdc_fifo_coverage/write_cg        100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint write_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint data_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint full_transition_cp                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint write_wrap_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross write_full_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/cdc_fifo_pkg::cdc_fifo_coverage::write_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint write_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin idle                                         1274          1          -    Covered              
+        bin active                                        414          1          -    Covered              
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_full                                     1678          1          -    Covered              
+        bin full                                           10          1          -    Covered              
+    Coverpoint data_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin values[0]                                      28          1          -    Covered              
+        bin values[1]                                      24          1          -    Covered              
+        bin values[2]                                      16          1          -    Covered              
+        bin values[3]                                      29          1          -    Covered              
+        bin values[4]                                      26          1          -    Covered              
+        bin values[5]                                      38          1          -    Covered              
+        bin values[6]                                      26          1          -    Covered              
+        bin values[7]                                      23          1          -    Covered              
+        bin values[8]                                      30          1          -    Covered              
+        bin values[9]                                      27          1          -    Covered              
+        bin values[10]                                     19          1          -    Covered              
+        bin values[11]                                     23          1          -    Covered              
+        bin values[12]                                     25          1          -    Covered              
+        bin values[13]                                     17          1          -    Covered              
+        bin values[14]                                     30          1          -    Covered              
+        bin values[15]                                     32          1          -    Covered              
+    Coverpoint full_transition_cp                     100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin asserted                                        2          1          -    Covered              
+        bin released                                        1          1          -    Covered              
+    Coverpoint write_wrap_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin wrapped                                        24          1          -    Covered              
+    Cross write_full_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <active,full>                               1          1          -    Covered              
+            bin <idle,full>                                 9          1          -    Covered              
+            bin <active,not_full>                         413          1          -    Covered              
+            bin <idle,not_full>                          1265          1          -    Covered              
+ TYPE /cdc_fifo_pkg/cdc_fifo_coverage/read_cg         100.00%        100          -    Covered              
+    covered/total bins:                                    11         11          -                      
+    missing/total bins:                                     0         11          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint read_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint empty_transition_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint read_wrap_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross read_empty_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/cdc_fifo_pkg::cdc_fifo_coverage::read_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    11         11          -                      
+    missing/total bins:                                     0         11          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint read_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin idle                                         2972          1          -    Covered              
+        bin active                                        398          1          -    Covered              
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin not_empty                                    3080          1          -    Covered              
+        bin empty                                         290          1          -    Covered              
+    Coverpoint empty_transition_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin asserted                                       32          1          -    Covered              
+        bin released                                       33          1          -    Covered              
+    Coverpoint read_wrap_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin wrapped                                        23          1          -    Covered              
+    Cross read_empty_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <active,empty>                              1          1          -    Covered              
+            bin <idle,empty>                              289          1          -    Covered              
+            bin <active,not_empty>                        397          1          -    Covered              
+            bin <idle,not_empty>                         2683          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 2
+
+Total Coverage By Instance (filtered view): 100.00%
+
