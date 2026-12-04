@@ -10,7 +10,9 @@ class cdc_fifo_coverage extends uvm_component;
 
     covergroup write_cg with function sample(
         bit write_en,
-        bit full_flag
+        bit full_flag,
+        logic [DATA_WIDTH-1:0] data,
+        bit address_wrap
     );
 
         option.per_instance = 1;
@@ -25,13 +27,27 @@ class cdc_fifo_coverage extends uvm_component;
             bins full = {1};
         }
 
+        data_cp: coverpoint data iff (write_en && !full_flag) {
+            bins values[] = {[0:(1 << DATA_WIDTH)-1]};
+        }
+
+        full_transition_cp: coverpoint full_flag {
+            bins asserted = (0 => 1);
+            bins released = (1 => 0);
+        }
+
+        write_wrap_cp: coverpoint address_wrap {
+            bins wrapped = {1};
+        }
+
         write_full_cross: cross write_cp, full_cp;
 
     endgroup
 
     covergroup read_cg with function sample(
         bit read_en,
-        bit empty_flag
+        bit empty_flag,
+        bit address_wrap
     );
 
         option.per_instance = 1;
@@ -44,6 +60,15 @@ class cdc_fifo_coverage extends uvm_component;
         empty_cp: coverpoint empty_flag {
             bins not_empty = {0};
             bins empty = {1};
+        }
+
+        empty_transition_cp: coverpoint empty_flag {
+            bins asserted = (0 => 1);
+            bins released = (1 => 0);
+        }
+
+        read_wrap_cp: coverpoint address_wrap {
+            bins wrapped = {1};
         }
 
         read_empty_cross: cross read_cp, empty_cp;
@@ -70,35 +95,55 @@ class cdc_fifo_coverage extends uvm_component;
 
     task run_phase(uvm_phase phase);
 
+        int unsigned write_address = 0;
+        int unsigned read_address = 0;
+
         fork
 
             forever begin
                 @(vif.write_mon_cb);
 
-                if (vif.wnrst) begin
+                if (!vif.wnrst) begin
+                    write_address = 0;
+                end
+                else if (!$isunknown({vif.write_mon_cb.winc, vif.write_mon_cb.wfull})) begin
+                    bit accepted;
+                    accepted = vif.write_mon_cb.winc && !vif.write_mon_cb.wfull;
+
                     write_cg.sample(
                         vif.write_mon_cb.winc,
-                        vif.write_mon_cb.wfull
+                        vif.write_mon_cb.wfull,
+                        vif.write_mon_cb.wdata,
+                        accepted && write_address == FIFO_DEPTH - 1
                     );
 
-                    if (vif.write_mon_cb.winc &&
-                        !vif.write_mon_cb.wfull)
+                    if (accepted) begin
                         write_samples++;
+                        write_address = (write_address + 1) % FIFO_DEPTH;
+                    end
                 end
             end
 
             forever begin
                 @(vif.read_mon_cb);
 
-                if (vif.rnrst) begin
+                if (!vif.rnrst) begin
+                    read_address = 0;
+                end
+                else if (!$isunknown({vif.read_mon_cb.rinc, vif.read_mon_cb.rempty})) begin
+                    bit accepted;
+                    accepted = vif.read_mon_cb.rinc && !vif.read_mon_cb.rempty;
+
                     read_cg.sample(
                         vif.read_mon_cb.rinc,
-                        vif.read_mon_cb.rempty
+                        vif.read_mon_cb.rempty,
+                        accepted && read_address == FIFO_DEPTH - 1
                     );
 
-                    if (vif.read_mon_cb.rinc &&
-                        !vif.read_mon_cb.rempty)
+                    if (accepted) begin
                         read_samples++;
+                        read_address = (read_address + 1) % FIFO_DEPTH;
+                    end
                 end
             end
 

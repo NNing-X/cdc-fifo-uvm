@@ -30,3 +30,17 @@ gui:
 
 clean:
 	rm -rf work transcript vsim.wlf
+
+VCOVER ?= vcover
+RTL_COV_FLAGS ?= +cover=bcesft
+COV_DIR ?= results
+SEEDS ?= 1 17 101
+
+.PHONY: compile sim run gui clean regression coverage
+
+regression:
+	@VLOG="$(VLOG)" VSIM="$(VSIM)" VLIB="$(VLIB)" \
+	  VCOVER="$(VCOVER)" RTL_COV_FLAGS="$(RTL_COV_FLAGS)" \
+	  TOP="$(TOP)" SEEDS="$(SEEDS)" sh scripts/regression.sh "$(COV_DIR)"
+
+coverage: regression

@@ -1,0 +1,392 @@
+xu2005@asicfab:~/cdc-fifo-uvm (main)$ make run TEST=concurrent_random_test
+vmap work work
+QuestaSim-64 vmap 2021.4 Lib Mapping Utility 2021.10 Oct 13 2021
+vmap work work 
+Modifying modelsim.ini
+vlog -sv src/socetlib_bin2gray.sv src/socetlib_cdc_fifo_mem.sv src/socetlib_cdc_fifo.sv
+QuestaSim-64 vlog 2021.4 Compiler 2021.10 Oct 13 2021
+Start time: 16:43:21 on Nov 19,2026
+vlog -sv src/socetlib_bin2gray.sv src/socetlib_cdc_fifo_mem.sv src/socetlib_cdc_fifo.sv 
+-- Compiling module flex_bin2gray
+-- Compiling module flex_fifo_mem
+-- Compiling module socetlib_cdc_fifo
+
+Top level modules:
+	socetlib_cdc_fifo
+End time: 16:43:21 on Nov 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+vlog -sv tb/cdc_fifo_if.sv
+QuestaSim-64 vlog 2021.4 Compiler 2021.10 Oct 13 2021
+Start time: 16:43:21 on Nov 19,2026
+vlog -sv tb/cdc_fifo_if.sv 
+-- Compiling interface cdc_fifo_if
+
+Top level modules:
+	--none--
+End time: 16:43:21 on Nov 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+vlog -sv +incdir+tb +incdir+sequences +incdir+tests tb/cdc_fifo_pkg.sv
+QuestaSim-64 vlog 2021.4 Compiler 2021.10 Oct 13 2021
+Start time: 16:43:21 on Nov 19,2026
+vlog -sv "+incdir+tb" "+incdir+sequences" "+incdir+tests" tb/cdc_fifo_pkg.sv 
+-- Compiling package cdc_fifo_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) tb/cdc_fifo_pkg.sv(5): Using implicit +incdir+/package/eda/mg/questa2021.4/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+
+Top level modules:
+	--none--
+End time: 16:43:21 on Nov 19,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+vlog -sv tb/tb_top.sv
+QuestaSim-64 vlog 2021.4 Compiler 2021.10 Oct 13 2021
+Start time: 16:43:21 on Nov 19,2026
+vlog -sv tb/tb_top.sv 
+-- Compiling module tb_top
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+-- Importing package cdc_fifo_pkg
+
+Top level modules:
+	tb_top
+End time: 16:43:22 on Nov 19,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+vsim -c work.tb_top +UVM_TESTNAME=concurrent_random_test -do "run -all; quit -f"
+Reading pref.tcl
+
+# 2021.4
+
+# vsim -c work.tb_top "+UVM_TESTNAME=concurrent_random_test" -do "run -all; quit -f" 
+# Start time: 16:43:23 on Nov 19,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  Questa Sim-64
+# //  Version 2021.4 linux_x86_64 Oct 13 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.cdc_fifo_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.cdc_fifo_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading /package/eda/mg/questa2021.4/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# run -all
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test concurrent_random_test...
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 170000: reporter@@vseq [RANDOM_VSEQ] Iteration=0 write_burst=1 read_burst=1 idle=0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 190000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 250000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 310000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 370000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 430000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 490000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 550000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 610000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 645000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 705000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 735000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 765000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 795000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 825000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 855000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 915000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 925000: reporter@@vseq [RANDOM_VSEQ] Iteration=1 write_burst=6 read_burst=7 idle=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 950000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1010000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1070000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x2, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1130000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1190000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1250000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1310000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x7, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1370000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1415000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1430000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1445000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1475000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x2 actual=0x2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1490000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1505000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1535000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1550000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1565000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1595000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x7 actual=0x7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1610000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1730000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1765000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1795000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1825000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1855000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1915000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 1945000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 1955000: reporter@@vseq [RANDOM_VSEQ] Iteration=2 write_burst=8 read_burst=2 idle=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 1990000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2050000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2110000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x7, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2170000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2230000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2290000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2350000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2410000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 2475000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2490000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 2505000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2550000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2610000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=10
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2730000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=11
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2790000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=12
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2850000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=13
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 2910000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=14
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 2945000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x7 actual=0x7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 2975000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3005000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3035000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3065000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3095000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3125000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3155000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3185000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3215000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3245000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3275000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3305000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3335000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 3345000: reporter@@vseq [RANDOM_VSEQ] Iteration=3 write_burst=8 read_burst=5 idle=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3370000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3430000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3490000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3550000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3610000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3730000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3790000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3845000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3850000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3875000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3905000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3910000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3935000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 3965000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 3970000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4030000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4090000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4150000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4210000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=10
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4270000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=11
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4305000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4335000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4365000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4395000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4425000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4455000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4485000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4515000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4545000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4575000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 4605000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 4615000: reporter@@vseq [RANDOM_VSEQ] Iteration=4 write_burst=1 read_burst=3 idle=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4650000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4710000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4770000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4830000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4890000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 4950000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5010000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5070000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5135000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5150000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5165000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5195000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5225000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5255000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5285000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5315000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5345000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5375000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 5385000: reporter@@vseq [RANDOM_VSEQ] Iteration=5 write_burst=4 read_burst=7 idle=0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5410000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5470000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x7, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5530000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5590000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5650000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5710000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5770000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5830000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5865000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5890000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5895000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x7 actual=0x7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5925000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 5950000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5955000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 5985000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6010000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6015000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6045000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6070000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6105000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6135000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6165000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6195000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6225000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 6235000: reporter@@vseq [RANDOM_VSEQ] Iteration=6 write_burst=7 read_burst=8 idle=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6270000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6330000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6390000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6450000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6510000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6570000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6630000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6690000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6735000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6750000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6765000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6795000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6810000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6825000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6855000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6870000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6915000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6930000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 6945000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 6990000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7050000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7110000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7145000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7175000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7205000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7235000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7265000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7295000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7325000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 7335000: reporter@@vseq [RANDOM_VSEQ] Iteration=7 write_burst=2 read_burst=6 idle=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7370000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xb, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7430000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7490000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7550000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x2, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7610000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7730000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7790000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7855000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xb actual=0xb
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7870000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x4, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7915000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 7930000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x9, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7945000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x2 actual=0x2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 7975000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8005000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8035000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8065000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8095000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x4 actual=0x4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8125000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x9 actual=0x9
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 8135000: reporter@@vseq [RANDOM_VSEQ] Iteration=8 write_burst=4 read_burst=1 idle=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8170000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8230000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8290000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8350000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8410000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8470000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8530000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xa, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8590000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8655000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8670000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xd, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8730000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x1, queue_size=9
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8790000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xc, queue_size=10
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 8850000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xe, queue_size=11
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8915000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8945000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 8975000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9005000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9035000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xa actual=0xa
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9065000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9095000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xd actual=0xd
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9125000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x1 actual=0x1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9155000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xc actual=0xc
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9185000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xe actual=0xe
+# UVM_INFO sequences/fifo_random_vseq.sv(47) @ 9195000: reporter@@vseq [RANDOM_VSEQ] Iteration=9 write_burst=6 read_burst=7 idle=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9230000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=1
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9290000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x6, queue_size=2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9350000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9410000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=4
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9470000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9530000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9590000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x2, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9650000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x8, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9705000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9710000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x3, queue_size=8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9735000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x6 actual=0x6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9765000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9770000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x2, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9795000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9825000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9830000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x0, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9855000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 9885000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x2 actual=0x2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9890000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0xf, queue_size=5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 9950000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=6
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(37) @ 10010000: uvm_test_top.env.scoreboard [SCB_WRITE] Expected queue push: data=0x5, queue_size=7
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10045000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x8 actual=0x8
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10075000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x3 actual=0x3
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10105000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x2 actual=0x2
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10135000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x0 actual=0x0
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10165000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0xf actual=0xf
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10195000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(89) @ 10225000: uvm_test_top.env.scoreboard [SCB_MATCH] Data matched: expected=0x5 actual=0x5
+# UVM_INFO tests/concurrent_random_test.sv(56) @ 10290000: uvm_test_top [CONCURRENT_RANDOM] Concurrent random test completed: writes=127 reads=127
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 10290000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO tb/cdc_fifo_scoreboard.sv(129) @ 10290000: uvm_test_top.env.scoreboard [SCB_REPORT] Scoreboard summary: writes=127 reads=127 errors=0 remaining=0
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :  270
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [CONCURRENT_RANDOM]     1
+# [Questa UVM]     2
+# [RANDOM_VSEQ]    10
+# [RNTST]     1
+# [SCB_MATCH]   127
+# [SCB_REPORT]     1
+# [SCB_WRITE]   127
+# [TEST_DONE]     1
+# ** Note: $finish    : /package/eda/mg/questa2021.4/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 10290 ns  Iteration: 55  Instance: /tb_top
+# End time: 16:43:26 on Nov 19,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

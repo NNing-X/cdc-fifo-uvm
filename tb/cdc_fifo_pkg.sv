@@ -48,5 +48,6 @@ package cdc_fifo_pkg;
     `include "../tests/multiple_write_read_test.sv"
     `include "../tests/fifo_full_test.sv"
     `include "concurrent_random_test.sv"
+    `include "fifo_boundary_test.sv"
 
 endpackage
